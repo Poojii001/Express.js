@@ -120,29 +120,59 @@
 // app.listen(8000, () => console.log("Server Running at http://localhost:8000"))
 
 
-const express = require("express")
+// const express = require("express")
 //app.set('view engine','hbs')
+// const app = express()
+
+// app.get("", (req, res) => {
+//     const name = "Pooja Pal"
+//     const arr = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+//     let data = [
+//         { id: 1001, name: "Pooja", dsg: "Student", salary: 12309, city: "Lucknow", state: "Uttar Pradesh" },
+//         { id: 1002, name: "Harsh", dsg: "Student", salary: 18780, city: "Noida", state: "UP" },
+//         { id: 1003, name: "Palak", dsg: "Student", salary: 18900, city: "Noida", state: "UP" },
+//         { id: 1004, name: "Kajal", dsg: "Student", salary: 12309, city: "Lucknow", state: "Uttar Pradesh" },
+//         { id: 1005, name: "Anu", dsg: "Student", salary: 12309, city: "Lucknow", state: "Uttar Pradesh" },
+//     ]
+//     res.render("index.hbs", {
+//         name: name,
+//         arr: arr,
+//         data: data
+//     })
+// })
+
+// app.use((req, res) => {
+//     res.status(404).send("<h1>404! Page Not Found</h1>")
+// })
+
+// app.listen(8000, () => console.log("Server Running at http://localhost:8000"))
+
+
+
+//home.hbs
+const express = require("express")
+const bodyParser = require("body-parser")
+const encoder = new bodyParser.urlencoded()  //middleware
 const app = express()
+//app.set('view engine', 'hbs')
+app.use("/public", express.static("public"))
 
 app.get("", (req, res) => {
-    const name = "Pooja Pal"
-    const arr = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-    let data = [
-        { id: 1001, name: "Pooja", dsg: "Student", salary: 12309, city: "Lucknow", state: "Uttar Pradesh" },
-        { id: 1002, name: "Harsh", dsg: "Student", salary: 18780, city: "Noida", state: "UP" },
-        { id: 1003, name: "Palak", dsg: "Student", salary: 18900, city: "Noida", state: "UP" },
-        { id: 1004, name: "Kajal", dsg: "Student", salary: 12309, city: "Lucknow", state: "Uttar Pradesh" },
-        { id: 1005, name: "Anu", dsg: "Student", salary: 12309, city: "Lucknow", state: "Uttar Pradesh" },
-    ]
-    res.render("index.hbs", {
-        name: name,
-        arr: arr,
-        data: data
+    res.render("home.hbs",{
+        show:false,
+        output:""
     })
 })
-
-app.use((req, res) => {
-    res.status(404).send("<h1>404! Page Not Found</h1>")
+app.post("",encoder,(req,res)=>{    // as a middleware encoder ko pass ke denge
+    console.log(req.body)
+    if(req.body.option==="1")
+        var output = req.body.message.split("").reverse().join("")
+    else
+        var output = req.body.message.split(" ").reverse().join(" ")
+    res.render("home.hbs",{
+        show:true,
+        output:output
+    })
 })
 
 app.listen(8000, () => console.log("Server Running at http://localhost:8000"))

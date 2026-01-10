@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Example</title>
+    <link rel="stylesheet" href="/public/css/style.css" />
 </head>
+
 <body>
-    <form action="/" method="post">
-    <input type="text"/>
-    </form>
+    <div class="main">
+        <div class="center">
+            <form action="/" method="post">
+                <input type="text" name="message" placeholder="Enter The Message" />
+                <select name="option">
+                    <option value="1">Reverse The String</option>
+                    <option value="2">Reverse The Words of String</option>
+                </select>
+                <button type="submit">Submit</button>
+            </form>
+            {{#if show}}
+            <h1>{{output}}</h1>
+            {{/if}}
+        </div>
+    </div>
 </body>
+
 </html>
